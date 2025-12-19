@@ -1,0 +1,986 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>CarrierMonitoring</class>
+ <widget class="QMainWindow" name="CarrierMonitoring">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>2176</width>
+    <height>1075</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>ver1.0</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true"><![CDATA[
+/* ===== Nepes Mono (Grayscale) Theme =================================== */
+/* Base */
+/* 창 전체 배경 */
+QMainWindow#CarrierMonitoring { background: #111213; color: #ECECEC; }
+
+/* 중앙 컨테이너만 배경, 나머지 위젯은 기본 투명 */
+QWidget#centralwidget { background: #111213; }
+QWidget { background: transparent; }
+
+/* 타이틀 라벨은 반드시 투명 */
+QLabel#top_label_4, QLabel#top_label_5, QLabel#top_label_6,
+QLabel#top_label_10, QLabel#top_label_2, QLabel#top_label_3,
+QLabel#top_label { background: transparent; }
+
+
+/* Cards (GroupBox) */
+QGroupBox {
+    background: #161718;                  /* Surface */
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 12px;
+    color: #ECECEC;
+    margin-top: 18px;
+    padding: 10px 12px 12px 12px;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    padding: 2px 10px;
+    color: #F2F2F2;
+    font-weight: 700;
+}
+
+/* Large viewers */
+QLabel#camera_view, QLabel#crack_view, QLabel#crack_view_2, QLabel#snr_list {
+    background: #0F1011;                  /* 살짝 더 어두운 캔버스 */
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 12px;
+    color: #BDBDBD;                        /* 안내 텍스트 */
+}
+
+/* Section titles */
+QLabel#top_label_4, QLabel#top_label_5, QLabel#top_label_6, QLabel#top_label_10,
+QLabel#top_label_2, QLabel#top_label_3, QLabel#top_label {
+    color: #F0F0F0;
+    font-weight: 800;
+    letter-spacing: .2px;
+}
+
+/* Info bars */
+QTextBrowser#info_Carrier, QTextBrowser#info_Carrier_2, QTextBrowser#info_Carrier_4 {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 10px;
+    color: #F2F2F2;
+    padding: 4px 8px;
+}
+
+/* Primary action */
+QPushButton#btn_toggle_yolo {
+    background: qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 #5A5A5A, stop:1 #4B4B4B);
+    color: #FFFFFF;
+    border: 1px solid rgba(255,255,255,.24);
+    border-radius: 14px;
+    padding: 10px 18px;
+    font-weight: 800;
+}
+QPushButton#btn_toggle_yolo:hover  { background: #5E5E5E; }
+QPushButton#btn_toggle_yolo:pressed{ background: #424242; }
+QPushButton#btn_toggle_yolo:disabled {
+    background: #2D2D2D; color: #9A9A9A; border-color: rgba(255,255,255,.18);
+}
+
+/* Generic buttons */
+QPushButton {
+    background: rgba(255,255,255,.10);
+    color: #F2F2F2;
+    border: 1px solid rgba(255,255,255,.20);
+    border-radius: 10px;
+    padding: 7px 12px;
+    font-weight: 700;
+}
+QPushButton:hover   { background: rgba(255,255,255,.16); }
+QPushButton:pressed { background: rgba(255,255,255,.22); }
+QPushButton:disabled{ color:#8A8A8A; background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.12); }
+
+/* Final decision badge (무채색 변형) */
+QLabel#final_decision {
+    background: rgba(0,0,0,.50);
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 12px;
+    color: #E8E8E8;
+    padding: 8px 12px;
+    font-weight: 900;
+    font-size: 16pt;
+}
+QLabel#final_decision[variant="pass"] { background: rgba(255,255,255,.10); color: #F3F3F3; }
+QLabel#final_decision[variant="fail"] { background: rgba(0,0,0,.65);  color: #D9D9D9; }
+
+/* History Table */
+QTableWidget#prev_table {
+    background: #161718;
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 10px;
+    gridline-color: rgba(255,255,255,.10);
+    color: #ECECEC;
+    alternate-background-color: #141516;
+    selection-background-color: #5A5A5A;
+    selection-color: #FFFFFF;
+}
+QHeaderView::section {
+    background: #1E1F21;
+    color: #F0F0F0;
+    border: none;
+    padding: 7px 10px;
+    font-weight: 800;
+    border-top-left-radius: 8px; border-top-right-radius: 8px;
+}
+QTableCornerButton::section { background: #1E1F21; border: none; }
+QTableView::item:selected  { background: #2E3237; color: #FFFFFF; }
+QTableView::item:hover     { background: rgba(255,255,255,.06); }
+
+/* OCR dialog + previews */
+QDialog#trocr_result_container_dialog {
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1, stop:0 #17181A, stop:1 #121315);
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 12px;
+    color: #ECECEC;
+}
+QLabel#ocr_view, QLabel#ocr_view_2 {
+    background: #101113;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 10px;
+    color: #C7C7C7;
+}
+
+/* Slider */
+QSlider#slider_zoom::groove:vertical {
+    background: rgba(255,255,255,.14);
+    width: 6px; border-radius: 3px; margin: 8px 0;
+}
+QSlider#slider_zoom::handle:vertical {
+    background: #AFAFAF; border: 1px solid rgba(255,255,255,.25);
+    height: 22px; margin: -6px; border-radius: 8px;
+}
+QSlider#slider_zoom::add-page:vertical { background: rgba(255,255,255,.06); }
+QSlider#slider_zoom::sub-page:vertical { background: rgba(200,200,200,.45); }
+
+/* Scrollbars */
+QScrollBar:vertical, QScrollBar:horizontal { background: transparent; border: none; margin: 0; }
+QScrollBar::handle:vertical, QScrollBar::handle:horizontal {
+    background: rgba(255,255,255,.20);
+    border-radius: 6px; min-height: 24px; min-width: 24px;
+}
+QScrollBar::handle:hover { background: rgba(255,255,255,.28); }
+QScrollBar::add-line, QScrollBar::sub-line { background: transparent; height: 0; width: 0; }
+/* -------------------- Dialogs: 공통 베이스 -------------------- */
+QDialog {
+    background: #17191B;
+    color: #ECEDEE;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 12px;
+}
+/* 다이얼로그 안의 라벨/제목 */
+QDialog QLabel,
+QDialog QGroupBox::title { color:#ECEDEE; font-weight:800; }
+/* 다이얼로그의 그룹 카드 */
+QDialog QGroupBox {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 10px;
+    margin-top: 14px; padding: 8px 10px 10px;
+}
+/* 다이얼로그 입력 컨트롤 */
+QDialog QLineEdit, QDialog QTextEdit, QDialog QPlainTextEdit,
+QDialog QComboBox, QDialog QSpinBox, QDialog QDoubleSpinBox {
+    background:#101214; color:#F5F7FA;
+    border:1px solid rgba(255,255,255,.20); border-radius:8px; padding:6px 8px;
+    selection-background-color:#2E3237;
+}
+QDialog QLineEdit::placeholder { color:#9AA1A9; }
+/* 다이얼로그 버튼 */
+QDialog QPushButton {
+    background:rgba(255,255,255,.10); color:#F2F2F2;
+    border:1px solid rgba(255,255,255,.22); border-radius:10px; padding:7px 12px; font-weight:800;
+}
+QDialog QPushButton:hover   { background:rgba(255,255,255,.16); }
+QDialog QPushButton:pressed { background:rgba(255,255,255,.22); }
+
+/* Admin Settings 전용(있으면) */
+QDialog#adminDialog { background:#17191B; }
+
+/* OCR 다이얼로그 전용 보강 */
+QDialog#trocr_result_container_dialog QLabel#ocr_view,
+QDialog#trocr_result_container_dialog QLabel#ocr_view_2 {
+    background:#0F1113; border:1px solid rgba(255,255,255,.12);
+    border-radius:10px; color:#C9CDD2;
+}
+
+/* -------------------- Processing / Progress -------------------- */
+QProgressDialog, QDialog#processingDialog {
+    background:#17191B; color:#ECEDEE;
+    border:1px solid rgba(255,255,255,.18); border-radius:12px;
+}
+QProgressDialog QLabel, QDialog#processingDialog QLabel { color:#ECEDEE; font-weight:800; }
+QProgressBar {
+    background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16);
+    border-radius:8px; text-align:center; color:#FFFFFF;
+}
+QProgressBar::chunk {
+    background:qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 #5C5C5C, stop:1 #4B4B4B);
+    border-radius:8px;
+}
+
+/* ===== Blue accent for specific gauges ===== */
+
+/* Processing 다이얼로그(Detecting Crack) 안의 진행바를 파란색으로 */
+QProgressDialog QProgressBar,
+QDialog#processingDialog QProgressBar {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(43,121,255,.35);
+    border-radius: 8px;
+    text-align: center;
+    color: #FFFFFF; /* % 텍스트 */
+}
+QProgressDialog QProgressBar::chunk,
+QDialog#processingDialog QProgressBar::chunk {
+    background: qlineargradient(x1:0,y1:0,x2:1,y2:0,
+                                stop:0 #2B79FF, stop:1 #1A5DEB);
+    border-radius: 8px;
+}
+
+/* Purity Score 게이지: objectName을 부여했다면 가장 우선 */
+QProgressBar#purity_progress {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(43,121,255,.35);
+    border-radius: 8px;
+    text-align: center;
+    color: #EAF2FF;
+}
+QProgressBar#purity_progress::chunk {
+    background: qlineargradient(x1:0,y1:0,x2:1,y2:0,
+                                stop:0 #2B79FF, stop:1 #1A5DEB);
+    border-radius: 8px;
+}
+
+/* 혹시 Purity Score가 card_metrics_3 그룹 안의 QProgressBar라면(백업 규칙) */
+QGroupBox#card_metrics_3 QProgressBar {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(43,121,255,.28);
+    border-radius: 8px;
+    text-align: center;
+    color: #EAF2FF;
+}
+QGroupBox#card_metrics_3 QProgressBar::chunk {
+    background: qlineargradient(x1:0,y1:0,x2:1,y2:0,
+                                stop:0 #2B79FF, stop:1 #1A5DEB);
+    border-radius: 8px;
+}
+
+
+   ]]></string>
+  </property>
+  <property name="documentMode">
+   <bool>false</bool>
+  </property>
+  <property name="tabShape">
+   <enum>QTabWidget::Rounded</enum>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QSlider" name="slider_zoom">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>450</y>
+      <width>20</width>
+      <height>201</height>
+     </rect>
+    </property>
+    <property name="autoFillBackground">
+     <bool>true</bool>
+    </property>
+    <property name="sliderPosition">
+     <number>0</number>
+    </property>
+    <property name="orientation">
+     <enum>Qt::Vertical</enum>
+    </property>
+    <property name="tickPosition">
+     <enum>QSlider::TicksAbove</enum>
+    </property>
+    <property name="tickInterval">
+     <number>10</number>
+    </property>
+   </widget>
+   <widget class="QLabel" name="camera_view">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>31</y>
+      <width>1221</width>
+      <height>951</height>
+     </rect>
+    </property>
+    <property name="frameShape">
+     <enum>QFrame::NoFrame</enum>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+   </widget>
+   <widget class="QTextBrowser" name="info_Carrier">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>5</y>
+      <width>1221</width>
+      <height>21</height>
+     </rect>
+    </property>
+   </widget>
+   <widget class="QLabel" name="crack_view">
+    <property name="geometry">
+     <rect>
+      <x>1240</x>
+      <y>30</y>
+      <width>671</width>
+      <height>341</height>
+     </rect>
+    </property>
+    <property name="frameShape">
+     <enum>QFrame::NoFrame</enum>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+   </widget>
+   <widget class="QLabel" name="snr_list">
+    <property name="geometry">
+     <rect>
+      <x>1240</x>
+      <y>750</y>
+      <width>671</width>
+      <height>221</height>
+     </rect>
+    </property>
+    <property name="frameShape">
+     <enum>QFrame::NoFrame</enum>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btn_toggle_yolo">
+    <property name="geometry">
+     <rect>
+      <x>1048</x>
+      <y>920</y>
+      <width>181</width>
+      <height>61</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>15</pointsize>
+      <weight>99</weight>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="text">
+     <string>Start process</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btn_capture">
+    <property name="geometry">
+     <rect>
+      <x>850</x>
+      <y>920</y>
+      <width>120</width>
+      <height>21</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>capture</string>
+    </property>
+   </widget>
+   <widget class="QTableWidget" name="prev_table">
+    <property name="geometry">
+     <rect>
+      <x>1240</x>
+      <y>712</y>
+      <width>671</width>
+      <height>271</height>
+     </rect>
+    </property>
+    <property name="alternatingRowColors">
+     <bool>true</bool>
+    </property>
+    <property name="selectionBehavior">
+     <enum>QAbstractItemView::SelectRows</enum>
+    </property>
+    <property name="rowCount">
+     <number>0</number>
+    </property>
+    <property name="columnCount">
+     <number>5</number>
+    </property>
+    <attribute name="horizontalHeaderVisible">
+     <bool>true</bool>
+    </attribute>
+    <attribute name="horizontalHeaderDefaultSectionSize">
+     <number>179</number>
+    </attribute>
+    <attribute name="horizontalHeaderHighlightSections">
+     <bool>false</bool>
+    </attribute>
+    <attribute name="horizontalHeaderStretchLastSection">
+     <bool>false</bool>
+    </attribute>
+    <attribute name="verticalHeaderDefaultSectionSize">
+     <number>30</number>
+    </attribute>
+    <attribute name="verticalHeaderStretchLastSection">
+     <bool>false</bool>
+    </attribute>
+    <column>
+     <property name="text">
+      <string>ID</string>
+     </property>
+    </column>
+    <column>
+     <property name="text">
+      <string>Report_datetime</string>
+     </property>
+    </column>
+    <column>
+     <property name="text">
+      <string>Serial_number</string>
+     </property>
+    </column>
+    <column>
+     <property name="text">
+      <string>Process_number</string>
+     </property>
+    </column>
+    <column>
+     <property name="text">
+      <string>Longest_crack(cm)</string>
+     </property>
+    </column>
+   </widget>
+   <widget class="QTextBrowser" name="info_Carrier_4">
+    <property name="geometry">
+     <rect>
+      <x>1240</x>
+      <y>680</y>
+      <width>671</width>
+      <height>21</height>
+     </rect>
+    </property>
+   </widget>
+   <widget class="QLabel" name="final_decision">
+    <property name="geometry">
+     <rect>
+      <x>1048</x>
+      <y>30</y>
+      <width>181</width>
+      <height>61</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>18</pointsize>
+      <weight>99</weight>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="text">
+     <string>PASS / FAIL</string>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignCenter</set>
+    </property>
+   </widget>
+   <widget class="QDialog" name="trocr_result_container_dialog">
+    <property name="geometry">
+     <rect>
+      <x>5105</x>
+      <y>516</y>
+      <width>651</width>
+      <height>321</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>Ubuntu Condensed</family>
+      <weight>75</weight>
+      <bold>true</bold>
+     </font>
+    </property>
+    <widget class="QTextEdit" name="dialog_ocr_text_edit_2">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>260</y>
+       <width>531</width>
+       <height>51</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <family>Ubuntu</family>
+       <pointsize>30</pointsize>
+       <weight>50</weight>
+       <bold>false</bold>
+      </font>
+     </property>
+     <property name="cursor" stdset="0">
+      <cursorShape>ArrowCursor</cursorShape>
+     </property>
+     <property name="contextMenuPolicy">
+      <enum>Qt::DefaultContextMenu</enum>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Raised</enum>
+     </property>
+     <property name="html">
+      <string>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:'Ubuntu'; font-size:30pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;a&lt;/p&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="dialog_close_checkbox_2">
+     <property name="geometry">
+      <rect>
+       <x>550</x>
+       <y>260</y>
+       <width>91</width>
+       <height>51</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>OK</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="ocr_view">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>60</y>
+       <width>630</width>
+       <height>90</height>
+      </rect>
+     </property>
+     <property name="frameShape">
+      <enum>QFrame::NoFrame</enum>
+     </property>
+     <property name="text">
+      <string>ocr_viewer</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="ocr_view_2">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>160</y>
+       <width>630</width>
+       <height>90</height>
+      </rect>
+     </property>
+     <property name="frameShape">
+      <enum>QFrame::NoFrame</enum>
+     </property>
+     <property name="text">
+      <string>ocr_viewer</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="top_label">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>10</y>
+       <width>251</width>
+       <height>31</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <family>Ubuntu</family>
+       <pointsize>14</pointsize>
+       <weight>99</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="text">
+      <string>Serial Number Detection</string>
+     </property>
+    </widget>
+    <widget class="Line" name="line">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>40</y>
+       <width>691</width>
+       <height>16</height>
+      </rect>
+     </property>
+     <property name="orientation">
+      <enum>Qt::Horizontal</enum>
+     </property>
+    </widget>
+    <widget class="QLabel" name="top_label_2">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>60</y>
+       <width>61</width>
+       <height>31</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <family>Ubuntu</family>
+       <pointsize>14</pointsize>
+       <weight>99</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="text">
+      <string>Front</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLabel" name="top_label_3">
+     <property name="geometry">
+      <rect>
+       <x>20</x>
+       <y>160</y>
+       <width>41</width>
+       <height>31</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <family>Ubuntu</family>
+       <pointsize>14</pointsize>
+       <weight>99</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="text">
+      <string>Back</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QWidget" name="mesPanel" native="true">
+     <property name="geometry">
+      <rect>
+       <x>265</x>
+       <y>3</y>
+       <width>120</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <widget class="QLabel" name="lbl_mes_chip">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>13</y>
+        <width>90</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>sever data</string>
+      </property>
+     </widget>
+    </widget>
+   </widget>
+   <widget class="QLabel" name="top_label_4">
+    <property name="geometry">
+     <rect>
+      <x>410</x>
+      <y>0</y>
+      <width>411</width>
+      <height>31</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>12</pointsize>
+      <weight>99</weight>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="text">
+     <string>Detection View</string>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignCenter</set>
+    </property>
+   </widget>
+   <widget class="QLabel" name="top_label_6">
+    <property name="geometry">
+     <rect>
+      <x>1390</x>
+      <y>680</y>
+      <width>381</width>
+      <height>21</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>12</pointsize>
+      <weight>99</weight>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="text">
+     <string>History</string>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignCenter</set>
+    </property>
+   </widget>
+   <widget class="QTextBrowser" name="info_Carrier_2">
+    <property name="geometry">
+     <rect>
+      <x>1240</x>
+      <y>5</y>
+      <width>671</width>
+      <height>21</height>
+     </rect>
+    </property>
+   </widget>
+   <widget class="QLabel" name="top_label_5">
+    <property name="geometry">
+     <rect>
+      <x>1380</x>
+      <y>0</y>
+      <width>411</width>
+      <height>31</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>12</pointsize>
+      <weight>99</weight>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="text">
+     <string>Carrier Purity Score</string>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignCenter</set>
+    </property>
+   </widget>
+   <widget class="QGroupBox" name="card_metrics">
+    <property name="geometry">
+     <rect>
+      <x>1240</x>
+      <y>380</y>
+      <width>671</width>
+      <height>91</height>
+     </rect>
+    </property>
+    <property name="title">
+     <string>Crack Metrics</string>
+    </property>
+    <layout class="QGridLayout" name="metricsGrid">
+     <item row="0" column="1">
+      <widget class="QLabel" name="lbl_crack_len">
+       <property name="text">
+        <string>-</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="0">
+      <widget class="QLabel" name="lbl_crack_count_title">
+       <property name="text">
+        <string>Crack Count</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="1">
+      <widget class="QLabel" name="lbl_crack_count">
+       <property name="text">
+        <string>-</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="0">
+      <widget class="QLabel" name="lbl_crack_len_title">
+       <property name="text">
+        <string>Longest Crack</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+   <widget class="QGroupBox" name="card_metrics_2">
+    <property name="geometry">
+     <rect>
+      <x>1240</x>
+      <y>480</y>
+      <width>671</width>
+      <height>91</height>
+     </rect>
+    </property>
+    <property name="title">
+     <string>OCR Metrics</string>
+    </property>
+    <layout class="QGridLayout" name="metricsGrid_2">
+     <item row="0" column="1">
+      <widget class="QLabel" name="lbl_crack_len_2">
+       <property name="text">
+        <string>-</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="0">
+      <widget class="QLabel" name="lbl_crack_len_title_2">
+       <property name="text">
+        <string>Longest Crack</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="0">
+      <widget class="QLabel" name="lbl_crack_count_title_2">
+       <property name="text">
+        <string>Crack Count</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="1">
+      <widget class="QLabel" name="lbl_crack_count_2">
+       <property name="text">
+        <string>-</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+   <widget class="QGroupBox" name="card_metrics_3">
+    <property name="geometry">
+     <rect>
+      <x>1240</x>
+      <y>580</y>
+      <width>671</width>
+      <height>91</height>
+     </rect>
+    </property>
+    <property name="title">
+     <string>Purity Score</string>
+    </property>
+    <layout class="QGridLayout" name="metricsGrid_3">
+     <item row="0" column="1">
+      <widget class="QLabel" name="lbl_crack_len_3">
+       <property name="text">
+        <string>-</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="0">
+      <widget class="QLabel" name="lbl_crack_len_title_3">
+       <property name="text">
+        <string>Longest Crack</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="0">
+      <widget class="QLabel" name="lbl_crack_count_title_3">
+       <property name="text">
+        <string>Crack Count</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="1">
+      <widget class="QLabel" name="lbl_crack_count_3">
+       <property name="text">
+        <string>-</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+   <widget class="QLabel" name="crack_view_2">
+    <property name="geometry">
+     <rect>
+      <x>12</x>
+      <y>765</y>
+      <width>231</width>
+      <height>211</height>
+     </rect>
+    </property>
+    <property name="frameShape">
+     <enum>QFrame::NoFrame</enum>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+   </widget>
+   <widget class="QLabel" name="top_label_10">
+    <property name="geometry">
+     <rect>
+      <x>12</x>
+      <y>760</y>
+      <width>231</width>
+      <height>31</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>12</pointsize>
+      <weight>99</weight>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="text">
+     <string>Camera View</string>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignCenter</set>
+    </property>
+   </widget>
+   <zorder>btn_capture</zorder>
+   <zorder>slider_zoom</zorder>
+   <zorder>camera_view</zorder>
+   <zorder>info_Carrier</zorder>
+   <zorder>crack_view</zorder>
+   <zorder>snr_list</zorder>
+   <zorder>btn_toggle_yolo</zorder>
+   <zorder>prev_table</zorder>
+   <zorder>info_Carrier_4</zorder>
+   <zorder>final_decision</zorder>
+   <zorder>trocr_result_container_dialog</zorder>
+   <zorder>top_label_4</zorder>
+   <zorder>top_label_6</zorder>
+   <zorder>info_Carrier_2</zorder>
+   <zorder>top_label_5</zorder>
+   <zorder>card_metrics</zorder>
+   <zorder>card_metrics_2</zorder>
+   <zorder>card_metrics_3</zorder>
+   <zorder>crack_view_2</zorder>
+   <zorder>top_label_10</zorder>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>2176</width>
+     <height>22</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
+

@@ -1,0 +1,14 @@
+python crack_analyzer.py \
+  --account "NEPES-CORP" \
+  --user "cjy1009" \
+  --password 'Cjy100902!@#!@#' \
+  --warehouse "SEMI_WH" \
+  visualize \
+  --image "./input.jpg" \
+  --report-id "NAI120250721150610777" \
+  --output "./output.jpg"
+  
+  
+  
+  
+  

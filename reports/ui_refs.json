@@ -1,0 +1,10 @@
+{
+  "carrier_detection.ui": [
+    "main_app.py",
+    "main_app_test.py",
+    "1.py"
+  ],
+  "*.ui": [
+    "tools/audit_usage.py"
+  ]
+}

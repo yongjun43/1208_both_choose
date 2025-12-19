@@ -1,0 +1,14 @@
+button_handler.py
+contamination_scoring.py
+crack_detector.py
+ftp_handler.py
+information.py
+keyboard_handler.py
+main.py
+main_app.py
+ocr.py
+snowflake_handler.py
+snr_list.py
+tcp_server.py
+timers.py
+zoom_manager.py

@@ -1,0 +1,389 @@
+nepes@ubuntu:~/test/0923/1208_both_choose$ python main.py
+CUDA = True
+TYPE = Orin
+[CrackGraph] TensorRT/YOLO segment loaded: ./yolo_seg/0715_seg.engine
+[MainApp] CrackDetector initialized successfully.
+Starting CameraThread...
+[TIMER][CAM_INIT] START
+[TIMER][CAM_INIT] 01 enum: +227.1 ms (total 227.1 ms)
+Found 1 cameras: [{'index': 1, 'vendor_name': 'Daheng Imaging', 'model_name': 'MER2-1220-32U3M', 'sn': 'FCW25040334', 'display_name': 'MER2-1220-32U3M(FCW25040334)', 'device_id': 'MER2-1220-32U3M(FCW25040334)', 'user_id': '', 'access_status': 0, 'device_class': 3, 'mac': '', 'ip': '', 'subnet_mask': '', 'gateway': '', 'nic_mac': '', 'nic_ip': '', 'nic_subnet_mask': '', 'nic_gateWay': '', 'nic_description': ''}]
+[TIMER][CAM_INIT] 02 open_device: +1142.0 ms (total 1369.1 ms)
+[TIMER][CAM_INIT] 03 configure: +34.0 ms (total 1403.1 ms)
+[TIMER][CAM_INIT] 04 stream_on: +29.1 ms (total 1432.2 ms)
+Camera stream started.
+[TIMER][CAM_LOOP] START
+TrocrOCR model loaded successfully.
+Snowflake handler initialized successfully.
+FTP handler initialized successfully.
+[UI] Serial editor installed. parent= QDialog in_layout= False geom= PyQt5.QtCore.QRect(10, 260, 531, 63)
+[ZOOM_MANAGER_INIT] Slider Min/Max/Value: 10/500/100
+[ZOOM_MANAGER_INIT] Initial internal zoom_factor: 1.0
+[ZOOM_MANAGER] set_current_zoom_factor_externally: input_factor=1.000, min_allowed=0.100, max_allowed=5.000, clamped_factor=1.000
+[ZOOM_MANAGER] Setting slider value (blocked) to: 100 (from factor 1.000)
+[ZOOM_MANAGER] Slider value is now: 100
+camera_view size: 1091x951
+camera_view visible: False
+[WIRE] camera_view vis: False
+[WIRE] crack_view  vis: False
+[WIRE] preview on?: True
+TCP Server Start
+[INIT] MainApp initialization complete. ROI Cfg for ORIGINAL Img (No Rotation in Pipe).
+TCP Server running on 127.0.0.1:5000
+[OSK][dlg_br] final=1449,886
+[CRACK-MIRROR] showEvent bootstrap...
+[CRACK-MIRROR] crack_view present?: True  visible?: True  size: PyQt5.QtCore.QSize(801, 591)
+[PREVIEW] no suitable camera frame signal found
+[CAM] avg get_image=41.2 ms, to_numpy=0.1 ms over 30 frames
+[TIMER][CAM_LOOP] 01 30frames: +1254.8 ms (total 1254.8 ms)
+[OSK][dlg_br] final=1449,886
+[VIEW_RESET_ONCE] resetting view (fit to ROI)
+[MAIN_APP_RESET] Resetting view to 'Fit Square ROI to Window (Keep AspectRatio, Padded)'.
+[ZOOM_MANAGER] Updating slider MINIMUM to: 33 (based on fit_zoom_factor: 0.333)
+[ZOOM_MANAGER] set_current_zoom_factor_externally: input_factor=0.333, min_allowed=0.330, max_allowed=5.000, clamped_factor=0.333
+[ZOOM_MANAGER] Setting slider value (blocked) to: 33 (from factor 0.333)
+[ZOOM_MANAGER] Slider value is now: 33
+[CAM] avg get_image=40.6 ms, to_numpy=0.1 ms over 30 frames
+[TIMER][CAM_LOOP] 02 30frames: +1221.5 ms (total 2476.2 ms)
+[CAM] avg get_image=40.7 ms, to_numpy=0.1 ms over 30 frames
+[TIMER][CAM_LOOP] 03 30frames: +1222.3 ms (total 3698.5 ms)
+[TIMER][OCR_PIPELINE] START
+[TIMER][OCR_PIPELINE] 01 ocr/start: +0.1 ms (total 0.1 ms)
+[OCR_DETECT] use cached_bgr_clean: (3036, 4024, 3)
+[TIMER][OCR_PIPELINE] 02 ui/prepare: +4.0 ms (total 4.1 ms)
+[TIMER][OCR_PIPELINE] 03 ocr/roi+crop: +102.1 ms (total 106.2 ms)
+[OCR IMG] front=(60, 400, 3), back=(60, 400, 3)
+[CAM] avg get_image=40.6 ms, to_numpy=0.1 ms over 30 frames
+[TIMER][CAM_LOOP] 04 30frames: +1221.8 ms (total 4920.3 ms)
+Post-processed: 'N-2018-11-T-021' -> 'N-2018-11-T-021'
+[CAM] avg get_image=40.5 ms, to_numpy=0.1 ms over 30 frames
+[TIMER][CAM_LOOP] 05 30frames: +1221.6 ms (total 6141.9 ms)
+Post-processed: 'N-2018-11-B-021' -> 'N-2018-11-B-021'
+[DEBUG] _on_ocr_inference_done CALLED
+[TIMER][OCR_PIPELINE] 04 ocr/inference: +2305.4 ms (total 2411.6 ms)
+[OCR_SELECT] method=unknown chosen_idx=1 score1=None score2=None conf=None
+[CONF] avg_sent=0.950 (pass@0, char@0)
+[TIMER][OCR_PIPELINE] 05 ui-state/show_step_1_prepare_start: +0.2 ms (total 2411.8 ms)
+[TIMER][OCR_PIPELINE] 06 ui-state/show_step_2_prepare_done: +0.5 ms (total 2412.3 ms)
+[TIMER][OCR_PIPELINE] 07 ui-state/popup_ensure: +0.0 ms (total 2412.3 ms)
+[TIMER][OCR_PIPELINE] 08 ui-state/popup_signals: +0.5 ms (total 2412.9 ms)
+[TIMER][OCR_PIPELINE] 09 ui-state/popup_prog_end: +0.1 ms (total 2412.9 ms)
+[SNE] set_serial_text 'N-2018-11-T-021'
+[START_FLOW] YOLO seg START (popup opened)
+Detection process toggled. Enabled: True
+[MAIN_APP_RESET] Resetting view to 'Fit Square ROI to Window (Keep AspectRatio, Padded)'.
+[ZOOM_MANAGER] Updating slider MINIMUM to: 33 (based on fit_zoom_factor: 0.333)
+[ZOOM_MANAGER] set_current_zoom_factor_externally: input_factor=0.333, min_allowed=0.330, max_allowed=5.000, clamped_factor=0.333
+[ZOOM_MANAGER] Setting slider value (blocked) to: 33 (from factor 0.333)
+[ZOOM_MANAGER] Slider value is now: 33
+[TIMER][OCR_PIPELINE] 10 ui-state/yolo_dispatch: +24.2 ms (total 2437.2 ms)
+Loading yolo_seg/0715_seg.engine for TensorRT inference...
+[12/19/2025-11:09:51] [TRT] [I] Loaded engine size: 9 MiB
+[12/19/2025-11:09:51] [TRT] [W] Using an engine plan file across different models of devices is not recommended and is likely to affect performance or even cause errors.
+[12/19/2025-11:09:51] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +29, now: CPU 0, GPU 35 (MiB)
+WARNING ⚠️ Metadata not found for 'model=./yolo_seg/0715_seg.engine'
+[CAM] avg get_image=40.6 ms, to_numpy=0.1 ms over 30 frames
+[TIMER][CAM_LOOP] 06 30frames: +1221.8 ms (total 7363.7 ms)
+INFO:snowflake_handler:Snowflake 연결 성공
+[FILTER_DROP] len len_mm=2.40 < 3.0
+[TILES] ny=4 nx=4 patches=16 step=808
+[TIME_LOOP_END] pred=475.1ms  post=117.6ms
+[TIME_SPLIT] total=0.765s | pred=0.475s, masks_cpu=0.053s, merge=0.092s, cc=0.025s, skel+path=0.041s, filters=0.001s | comps=15
+[TIMER][OCR_PIPELINE] EXT yolo/detect: 765.2 ms
+[TIMER][OCR_PIPELINE] 11 ui-state/crack_analyze: +765.3 ms (total 3202.5 ms)
+[CHECK] !!! NEW CODE IS RUNNING !!!
+INFO:snowflake_handler:[VERIFY] exact match: N-2018-11-021
+[MES][IO] verify_carrier_id 'N-2018-11-021' -> True  (1058.0 ms)
+[TIMER][OCR_PIPELINE] EXT mes/io: 1058.0 ms
+[TIMER][OCR_PIPELINE] 12 ui-state/show_step_3_render_done: +317.4 ms (total 3519.9 ms)
+[TIMER][OCR_PIPELINE] 13 ui-state/ui_apply_results: +0.1 ms (total 3520.0 ms)
+[TIMER][OCR_PIPELINE] 14 ocr/ui-info: +0.1 ms (total 3520.0 ms)
+[TIMER][OCR_PIPELINE] 15 ocr/ui-overlay: +0.1 ms (total 3520.1 ms)
+[TIMER][OCR_PIPELINE] 16 ocr/ui-popup: +0.1 ms (total 3520.2 ms)
+[TIMER][OCR_PIPELINE] 17 ocr/ui-images: +0.1 ms (total 3520.3 ms)
+[TIMER][OCR_PIPELINE] 18 ocr/ui-alerts: +0.1 ms (total 3520.4 ms)
+[TIMER][OCR_PIPELINE] 19 ui-state/pipeline_ready_for_ok: +0.4 ms (total 3520.8 ms)
+[TIMER][OCR_PIPELINE] PAUSE ui/wait_ok
+[OCR_DETECT] finish
+[CAM] avg get_image=40.6 ms, to_numpy=0.1 ms over 30 frames
+[TIMER][CAM_LOOP] 07 30frames: +1221.9 ms (total 8585.6 ms)
+[CHECK] !!! NEW CODE IS RUNNING !!!
+[CAM] avg get_image=40.6 ms, to_numpy=0.1 ms over 30 frames
+[TIMER][CAM_LOOP] 08 30frames: +1222.3 ms (total 9807.8 ms)
+[TIMER][OCR_PIPELINE] RESUME ui/wait_ok: -2650.5 ms excluded
+[TIMER][OCR_PIPELINE] EXT ui/wait_ok: 2650.5 ms
+[TIMER][OCR_PIPELINE] 20 ui-state/ok_clicked: +0.1 ms (total 3520.9 ms)
+[OCR_OK] args=()
+[OCR_OK] final_serial='N-2018-11-T-021'
+[HIST] finalize: row=0 serial=N-2018-11-T-021 crack_cm=6.6
+[MES_VERIFY] id=N-2018-11-T-021 exists=True cid=N-2018-11-021
+[TIMER][OCR_PIPELINE] 21 tx/done: +4.1 ms (total 3525.0 ms)
+[TX] 공통 ID: NAI120251219110955018
+[TX] Snowflake 전송 시작
+[TIMER][OCR_PIPELINE] END total 3525.2 ms
+[DEBUG][SF] common_id(arg) = NAI120251219110955018
+[DEBUG][SF] _send_to_snowflake_once common_id(payload)=NAI120251219110955018
+INFO:snowflake_handler:공통 ID 사용: NAI120251219110955018
+[CAM] avg get_image=40.6 ms, to_numpy=0.1 ms over 30 frames
+[TIMER][CAM_LOOP] 09 30frames: +1221.1 ms (total 11029.0 ms)
+INFO:snowflake_handler:REPORT 테이블 삽입 성공: NAI120251219110955018
+INFO:snowflake_handler:모든 데이터 삽입 완료 - 공통 ID: NAI120251219110955018
+[DEBUG][TX] ui_serial='N-2018-11-X-021' carrier_id='N-2018-11-021' model_raw='N-2018-11-T-021' sw='ver0.2' len_cm=6.61
+서버 전송 완료 - 공통 ID: NAI120251219110955018
+[TX] Snowflake 전송 성공
+[TX] FTP 전송 준비(jpeg_bytes 생성)
+[TX-QUEUE] enqueue jpeg_bytes (1605207 bytes), size=1
+[TX_WORKER] done for carrier_id=N-2018-11-T-021
+[TX] process payload keys=['rec_id', 'jpeg_bytes', 'filename'] rec_id=NAI120251219110955018
+[CAM] avg get_image=40.6 ms, to_numpy=0.0 ms over 30 frames
+[TIMER][CAM_LOOP] 10 30frames: +1222.2 ms (total 12251.2 ms)
+FTP 연결 성공: 10.101.102.57
+[FTP] storbinary ok: /home/mes_test/AI_CRACK/NAI120251219110955018.jpg
+FTP 연결 해제
+[TX] FTP success rec_id=NAI120251219110955018
+[CAM] avg get_image=40.6 ms, to_numpy=0.1 ms over 30 frames
+[TIMER][CAM_LOOP] 11 30frames: +1221.5 ms (total 13472.7 ms)
+[TIMER][OCR_PIPELINE] START
+[TIMER][OCR_PIPELINE] 01 ocr/start: +0.1 ms (total 0.1 ms)
+[OCR_DETECT] use cached_bgr_clean: (3036, 4024, 3)
+[TIMER][OCR_PIPELINE] 02 ui/prepare: +7.4 ms (total 7.4 ms)
+[TIMER][OCR_PIPELINE] 03 ocr/roi+crop: +101.6 ms (total 109.0 ms)
+[OCR IMG] front=(60, 400, 3), back=(60, 400, 3)
+Post-processed: 'N-2018-11-T-021' -> 'N-2018-11-T-021'
+[CAM] avg get_image=40.6 ms, to_numpy=0.0 ms over 30 frames
+[TIMER][CAM_LOOP] 12 30frames: +1222.1 ms (total 14694.8 ms)
+Post-processed: 'N-2018-11-B-021' -> 'N-2018-11-B-021'
+[DEBUG] _on_ocr_inference_done CALLED
+[TIMER][OCR_PIPELINE] 04 ocr/inference: +1688.3 ms (total 1797.3 ms)
+[OCR_SELECT] method=unknown chosen_idx=1 score1=None score2=None conf=None
+[CONF] avg_sent=0.950 (pass@0, char@0)
+[TIMER][OCR_PIPELINE] 05 ui-state/show_step_1_prepare_start: +0.2 ms (total 1797.5 ms)
+[TIMER][OCR_PIPELINE] 06 ui-state/show_step_2_prepare_done: +0.4 ms (total 1797.9 ms)
+[TIMER][OCR_PIPELINE] 07 ui-state/popup_ensure: +0.0 ms (total 1797.9 ms)
+[TIMER][OCR_PIPELINE] 08 ui-state/popup_signals: +0.5 ms (total 1798.4 ms)
+[TIMER][OCR_PIPELINE] 09 ui-state/popup_prog_end: +0.1 ms (total 1798.5 ms)
+[SNE] set_serial_text 'N-2018-11-T-021'
+[START_FLOW] YOLO seg START (popup opened)
+Detection process toggled. Enabled: True
+[MAIN_APP_RESET] Resetting view to 'Fit Square ROI to Window (Keep AspectRatio, Padded)'.
+[ZOOM_MANAGER] Updating slider MINIMUM to: 33 (based on fit_zoom_factor: 0.333)
+[ZOOM_MANAGER] set_current_zoom_factor_externally: input_factor=0.333, min_allowed=0.330, max_allowed=5.000, clamped_factor=0.333
+[ZOOM_MANAGER] Setting slider value (blocked) to: 33 (from factor 0.333)
+[ZOOM_MANAGER] Slider value is now: 33
+[TIMER][OCR_PIPELINE] 10 ui-state/yolo_dispatch: +19.3 ms (total 1817.8 ms)
+INFO:snowflake_handler:[VERIFY] exact match: N-2018-11-021
+[MES][IO] verify_carrier_id 'N-2018-11-021' -> True  (84.4 ms)
+[TIMER][OCR_PIPELINE] EXT mes/io: 84.4 ms
+[CAM] avg get_image=40.7 ms, to_numpy=0.1 ms over 30 frames
+[TIMER][CAM_LOOP] 13 30frames: +1223.8 ms (total 15918.6 ms)
+[FILTER_DROP] len len_mm=2.40 < 3.0
+[TILES] ny=4 nx=4 patches=16 step=808
+[TIME_LOOP_END] pred=218.6ms  post=111.0ms
+[TIME_SPLIT] total=0.465s | pred=0.219s, masks_cpu=0.043s, merge=0.068s, cc=0.024s, skel+path=0.039s, filters=0.001s | comps=14
+[TIMER][OCR_PIPELINE] EXT yolo/detect: 466.5 ms
+[TIMER][OCR_PIPELINE] 11 ui-state/crack_analyze: +466.7 ms (total 2284.5 ms)
+[CHECK] !!! NEW CODE IS RUNNING !!!
+[TIMER][OCR_PIPELINE] 12 ui-state/show_step_3_render_done: +314.7 ms (total 2599.2 ms)
+[TIMER][OCR_PIPELINE] 13 ui-state/ui_apply_results: +0.1 ms (total 2599.3 ms)
+[TIMER][OCR_PIPELINE] 14 ocr/ui-info: +0.0 ms (total 2599.3 ms)
+[TIMER][OCR_PIPELINE] 15 ocr/ui-overlay: +0.1 ms (total 2599.4 ms)
+[TIMER][OCR_PIPELINE] 16 ocr/ui-popup: +0.1 ms (total 2599.5 ms)
+[TIMER][OCR_PIPELINE] 17 ocr/ui-images: +0.1 ms (total 2599.5 ms)
+[TIMER][OCR_PIPELINE] 18 ocr/ui-alerts: +0.0 ms (total 2599.6 ms)
+[TIMER][OCR_PIPELINE] 19 ui-state/pipeline_ready_for_ok: +0.4 ms (total 2600.0 ms)
+[TIMER][OCR_PIPELINE] PAUSE ui/wait_ok
+[OCR_DETECT] finish
+[CAM] avg get_image=40.5 ms, to_numpy=0.1 ms over 30 frames
+[TIMER][CAM_LOOP] 14 30frames: +1219.9 ms (total 17138.5 ms)
+[CHECK] !!! NEW CODE IS RUNNING !!!
+[CAM] avg get_image=40.6 ms, to_numpy=0.1 ms over 30 frames
+[TIMER][CAM_LOOP] 15 30frames: +1222.3 ms (total 18360.8 ms)
+[TIMER][OCR_PIPELINE] RESUME ui/wait_ok: -2687.6 ms excluded
+[TIMER][OCR_PIPELINE] EXT ui/wait_ok: 2687.6 ms
+[TIMER][OCR_PIPELINE] 20 ui-state/ok_clicked: +0.1 ms (total 2600.1 ms)
+[OCR_OK] args=()
+[OCR_OK] final_serial='N-2018-11-T-021'
+[HIST] finalize: row=0 serial=N-2018-11-T-021 crack_cm=6.6
+[TIMER][OCR_PIPELINE] 21 tx/done: +2.0 ms (total 2602.1 ms)
+[MES_VERIFY] id=N-2018-11-T-021 exists=True cid=N-2018-11-021
+[TIMER][OCR_PIPELINE] END total 2602.3 ms
+[TX] 공통 ID: NAI120251219111003346
+[TX] Snowflake 전송 시작
+[DEBUG][SF] common_id(arg) = NAI120251219111003346
+[DEBUG][SF] _send_to_snowflake_once common_id(payload)=NAI120251219111003346
+INFO:snowflake_handler:공통 ID 사용: NAI120251219111003346
+[CAM] avg get_image=40.6 ms, to_numpy=0.1 ms over 30 frames
+[TIMER][CAM_LOOP] 16 30frames: +1222.2 ms (total 19583.0 ms)
+INFO:snowflake_handler:REPORT 테이블 삽입 성공: NAI120251219111003346
+INFO:snowflake_handler:모든 데이터 삽입 완료 - 공통 ID: NAI120251219111003346
+[DEBUG][TX] ui_serial='N-2018-11-X-021' carrier_id='N-2018-11-021' model_raw='N-2018-11-T-021' sw='ver0.2' len_cm=6.62
+서버 전송 완료 - 공통 ID: NAI120251219111003346
+[TX] Snowflake 전송 성공
+[TX] FTP 전송 준비(jpeg_bytes 생성)
+[TX-QUEUE] enqueue jpeg_bytes (1603161 bytes), size=1
+[TX_WORKER] done for carrier_id=N-2018-11-T-021
+[TX] process payload keys=['rec_id', 'jpeg_bytes', 'filename'] rec_id=NAI120251219111003346
+FTP 연결 성공: 10.101.102.57
+[CAM] avg get_image=40.6 ms, to_numpy=0.1 ms over 30 frames
+[TIMER][CAM_LOOP] 17 30frames: +1221.0 ms (total 20804.0 ms)
+[FTP] storbinary ok: /home/mes_test/AI_CRACK/NAI120251219111003346.jpg
+FTP 연결 해제
+[TX] FTP success rec_id=NAI120251219111003346
+[TIMER][OCR_PIPELINE] START
+[TIMER][OCR_PIPELINE] 01 ocr/start: +0.1 ms (total 0.1 ms)
+[OCR_DETECT] use cached_bgr_clean: (3036, 4024, 3)
+[TIMER][OCR_PIPELINE] 02 ui/prepare: +7.5 ms (total 7.6 ms)
+[TIMER][OCR_PIPELINE] 03 ocr/roi+crop: +101.4 ms (total 109.0 ms)
+[OCR IMG] front=(60, 400, 3), back=(60, 400, 3)
+[CAM] avg get_image=40.6 ms, to_numpy=0.1 ms over 30 frames
+[TIMER][CAM_LOOP] 18 30frames: +1222.1 ms (total 22026.1 ms)
+Post-processed: 'N-2018-11-T-021' -> 'N-2018-11-T-021'
+[CAM] avg get_image=40.6 ms, to_numpy=0.1 ms over 30 frames
+[TIMER][CAM_LOOP] 19 30frames: +1222.0 ms (total 23248.1 ms)
+Post-processed: 'N-2018-11-B-021' -> 'N-2018-11-B-021'
+[DEBUG] _on_ocr_inference_done CALLED
+[TIMER][OCR_PIPELINE] 04 ocr/inference: +1763.4 ms (total 1872.4 ms)
+[OCR_SELECT] method=unknown chosen_idx=1 score1=None score2=None conf=None
+[CONF] avg_sent=0.950 (pass@0, char@0)
+[TIMER][OCR_PIPELINE] 05 ui-state/show_step_1_prepare_start: +0.2 ms (total 1872.6 ms)
+[TIMER][OCR_PIPELINE] 06 ui-state/show_step_2_prepare_done: +0.3 ms (total 1872.9 ms)
+[TIMER][OCR_PIPELINE] 07 ui-state/popup_ensure: +0.0 ms (total 1872.9 ms)
+[TIMER][OCR_PIPELINE] 08 ui-state/popup_signals: +0.5 ms (total 1873.4 ms)
+[TIMER][OCR_PIPELINE] 09 ui-state/popup_prog_end: +0.1 ms (total 1873.5 ms)
+[SNE] set_serial_text 'N-2018-11-T-021'
+[START_FLOW] YOLO seg START (popup opened)
+Detection process toggled. Enabled: True
+[MAIN_APP_RESET] Resetting view to 'Fit Square ROI to Window (Keep AspectRatio, Padded)'.
+[ZOOM_MANAGER] Updating slider MINIMUM to: 33 (based on fit_zoom_factor: 0.333)
+[ZOOM_MANAGER] set_current_zoom_factor_externally: input_factor=0.333, min_allowed=0.330, max_allowed=5.000, clamped_factor=0.333
+[ZOOM_MANAGER] Setting slider value (blocked) to: 33 (from factor 0.333)
+[ZOOM_MANAGER] Slider value is now: 33
+[TIMER][OCR_PIPELINE] 10 ui-state/yolo_dispatch: +18.6 ms (total 1892.1 ms)
+INFO:snowflake_handler:[VERIFY] exact match: N-2018-11-021
+[MES][IO] verify_carrier_id 'N-2018-11-021' -> True  (93.0 ms)
+[TIMER][OCR_PIPELINE] EXT mes/io: 93.0 ms
+[FILTER_DROP] len len_mm=2.30 < 3.0
+[TILES] ny=4 nx=4 patches=16 step=808
+[TIME_LOOP_END] pred=223.3ms  post=109.9ms
+[TIME_SPLIT] total=0.470s | pred=0.223s, masks_cpu=0.048s, merge=0.065s, cc=0.025s, skel+path=0.040s, filters=0.001s | comps=14
+[TIMER][OCR_PIPELINE] EXT yolo/detect: 470.3 ms
+[TIMER][OCR_PIPELINE] 11 ui-state/crack_analyze: +470.4 ms (total 2362.4 ms)
+[CHECK] !!! NEW CODE IS RUNNING !!!
+[TIMER][OCR_PIPELINE] 12 ui-state/show_step_3_render_done: +314.6 ms (total 2677.1 ms)
+[TIMER][OCR_PIPELINE] 13 ui-state/ui_apply_results: +0.1 ms (total 2677.2 ms)
+[TIMER][OCR_PIPELINE] 14 ocr/ui-info: +0.0 ms (total 2677.2 ms)
+[TIMER][OCR_PIPELINE] 15 ocr/ui-overlay: +0.1 ms (total 2677.3 ms)
+[TIMER][OCR_PIPELINE] 16 ocr/ui-popup: +0.1 ms (total 2677.4 ms)
+[TIMER][OCR_PIPELINE] 17 ocr/ui-images: +0.1 ms (total 2677.4 ms)
+[TIMER][OCR_PIPELINE] 18 ocr/ui-alerts: +0.0 ms (total 2677.5 ms)
+[TIMER][OCR_PIPELINE] 19 ui-state/pipeline_ready_for_ok: +0.4 ms (total 2677.9 ms)
+[TIMER][OCR_PIPELINE] PAUSE ui/wait_ok
+[OCR_DETECT] finish
+[CAM] avg get_image=40.6 ms, to_numpy=0.1 ms over 30 frames
+[TIMER][CAM_LOOP] 20 30frames: +1221.9 ms (total 24470.0 ms)
+[CHECK] !!! NEW CODE IS RUNNING !!!
+[CAM] avg get_image=40.6 ms, to_numpy=0.1 ms over 30 frames
+[TIMER][CAM_LOOP] 21 30frames: +1222.0 ms (total 25692.0 ms)
+[CAM] avg get_image=40.6 ms, to_numpy=0.1 ms over 30 frames
+[TIMER][CAM_LOOP] 22 30frames: +1222.0 ms (total 26914.1 ms)
+[TIMER][OCR_PIPELINE] RESUME ui/wait_ok: -2686.8 ms excluded
+[TIMER][OCR_PIPELINE] EXT ui/wait_ok: 2686.8 ms
+[TIMER][OCR_PIPELINE] 20 ui-state/ok_clicked: +0.1 ms (total 2678.0 ms)
+[OCR_OK] args=()
+[OCR_OK] final_serial='N-2018-11-T-021'
+[HIST] finalize: row=0 serial=N-2018-11-T-021 crack_cm=6.6
+[TIMER][OCR_PIPELINE] 21 tx/done: +1.8 ms (total 2679.7 ms)
+[MES_VERIFY] id=N-2018-11-T-021 exists=True cid=N-2018-11-021
+[TIMER][OCR_PIPELINE] END total 2679.9 ms
+[TX] 공통 ID: NAI120251219111011443
+[TX] Snowflake 전송 시작
+[DEBUG][SF] common_id(arg) = NAI120251219111011443
+[DEBUG][SF] _send_to_snowflake_once common_id(payload)=NAI120251219111011443
+INFO:snowflake_handler:공통 ID 사용: NAI120251219111011443
+[TIMER][OCR_PIPELINE] START
+[TIMER][OCR_PIPELINE] 01 ocr/start: +0.1 ms (total 0.1 ms)
+[OCR_DETECT] use cached_bgr_clean: (3036, 4024, 3)
+[TIMER][OCR_PIPELINE] 02 ui/prepare: +4.1 ms (total 4.1 ms)
+[CAM] avg get_image=40.6 ms, to_numpy=0.1 ms over 30 frames
+[TIMER][CAM_LOOP] 23 30frames: +1221.3 ms (total 28135.4 ms)
+[TIMER][OCR_PIPELINE] 03 ocr/roi+crop: +107.2 ms (total 111.3 ms)
+[OCR IMG] front=(60, 400, 3), back=(60, 400, 3)
+INFO:snowflake_handler:REPORT 테이블 삽입 성공: NAI120251219111011443
+INFO:snowflake_handler:모든 데이터 삽입 완료 - 공통 ID: NAI120251219111011443
+[DEBUG][TX] ui_serial='N-2018-11-X-021' carrier_id='N-2018-11-021' model_raw='N-2018-11-T-021' sw='ver0.2' len_cm=6.62
+서버 전송 완료 - 공통 ID: NAI120251219111011443
+[TX] Snowflake 전송 성공
+[TX] FTP 전송 준비(jpeg_bytes 생성)
+[TX-QUEUE] enqueue jpeg_bytes (1604099 bytes), size=1
+[TX_WORKER] done for carrier_id=N-2018-11-T-021
+[TX] process payload keys=['rec_id', 'jpeg_bytes', 'filename'] rec_id=NAI120251219111011443
+FTP 연결 성공: 10.101.102.57
+Post-processed: 'N-2018-11-T-021' -> 'N-2018-11-T-021'
+[FTP] storbinary ok: /home/mes_test/AI_CRACK/NAI120251219111011443.jpg
+FTP 연결 해제
+[TX] FTP success rec_id=NAI120251219111011443
+[CAM] avg get_image=40.6 ms, to_numpy=0.0 ms over 30 frames
+[TIMER][CAM_LOOP] 24 30frames: +1222.3 ms (total 29357.8 ms)
+Post-processed: 'N-2018-11-B-021' -> 'N-2018-11-B-021'
+[DEBUG] _on_ocr_inference_done CALLED
+[TIMER][OCR_PIPELINE] 04 ocr/inference: +1803.1 ms (total 1914.5 ms)
+[OCR_SELECT] method=unknown chosen_idx=1 score1=None score2=None conf=None
+[CONF] avg_sent=0.950 (pass@0, char@0)
+[TIMER][OCR_PIPELINE] 05 ui-state/show_step_1_prepare_start: +0.2 ms (total 1914.6 ms)
+[TIMER][OCR_PIPELINE] 06 ui-state/show_step_2_prepare_done: +0.4 ms (total 1915.0 ms)
+[TIMER][OCR_PIPELINE] 07 ui-state/popup_ensure: +0.0 ms (total 1915.0 ms)
+[TIMER][OCR_PIPELINE] 08 ui-state/popup_signals: +0.5 ms (total 1915.5 ms)
+[TIMER][OCR_PIPELINE] 09 ui-state/popup_prog_end: +0.1 ms (total 1915.6 ms)
+[SNE] set_serial_text 'N-2018-11-T-021'
+[START_FLOW] YOLO seg START (popup opened)
+Detection process toggled. Enabled: True
+[MAIN_APP_RESET] Resetting view to 'Fit Square ROI to Window (Keep AspectRatio, Padded)'.
+[ZOOM_MANAGER] Updating slider MINIMUM to: 33 (based on fit_zoom_factor: 0.333)
+[ZOOM_MANAGER] set_current_zoom_factor_externally: input_factor=0.333, min_allowed=0.330, max_allowed=5.000, clamped_factor=0.333
+[ZOOM_MANAGER] Setting slider value (blocked) to: 33 (from factor 0.333)
+[ZOOM_MANAGER] Slider value is now: 33
+[TIMER][OCR_PIPELINE] 10 ui-state/yolo_dispatch: +19.9 ms (total 1935.4 ms)
+INFO:snowflake_handler:[VERIFY] exact match: N-2018-11-021
+[MES][IO] verify_carrier_id 'N-2018-11-021' -> True  (323.4 ms)
+[TIMER][OCR_PIPELINE] EXT mes/io: 323.4 ms
+[FILTER_DROP] len len_mm=2.60 < 3.0
+[TILES] ny=4 nx=4 patches=16 step=808
+[TIME_LOOP_END] pred=232.2ms  post=111.7ms
+[TIME_SPLIT] total=0.493s | pred=0.232s, masks_cpu=0.044s, merge=0.080s, cc=0.025s, skel+path=0.039s, filters=0.001s | comps=13
+[TIMER][OCR_PIPELINE] EXT yolo/detect: 495.8 ms
+[TIMER][OCR_PIPELINE] 11 ui-state/crack_analyze: +495.9 ms (total 2431.3 ms)
+[CHECK] !!! NEW CODE IS RUNNING !!!
+[CAM] avg get_image=40.6 ms, to_numpy=0.0 ms over 30 frames
+[TIMER][CAM_LOOP] 25 30frames: +1221.5 ms (total 30579.2 ms)
+[TIMER][OCR_PIPELINE] 12 ui-state/show_step_3_render_done: +321.1 ms (total 2752.4 ms)
+[TIMER][OCR_PIPELINE] 13 ui-state/ui_apply_results: +0.1 ms (total 2752.5 ms)
+[TIMER][OCR_PIPELINE] 14 ocr/ui-info: +0.0 ms (total 2752.6 ms)
+[TIMER][OCR_PIPELINE] 15 ocr/ui-overlay: +0.1 ms (total 2752.7 ms)
+[TIMER][OCR_PIPELINE] 16 ocr/ui-popup: +0.1 ms (total 2752.7 ms)
+[TIMER][OCR_PIPELINE] 17 ocr/ui-images: +0.1 ms (total 2752.8 ms)
+[TIMER][OCR_PIPELINE] 18 ocr/ui-alerts: +0.0 ms (total 2752.8 ms)
+[TIMER][OCR_PIPELINE] 19 ui-state/pipeline_ready_for_ok: +0.4 ms (total 2753.3 ms)
+[TIMER][OCR_PIPELINE] PAUSE ui/wait_ok
+[OCR_DETECT] finish
+[CAM] avg get_image=40.6 ms, to_numpy=0.1 ms over 30 frames
+[TIMER][CAM_LOOP] 26 30frames: +1221.5 ms (total 31800.8 ms)
+[CHECK] !!! NEW CODE IS RUNNING !!!
+[TIMER][OCR_PIPELINE] RESUME ui/wait_ok: -1892.7 ms excluded
+[TIMER][OCR_PIPELINE] EXT ui/wait_ok: 1892.7 ms
+[TIMER][OCR_PIPELINE] 20 ui-state/ok_clicked: +0.1 ms (total 2753.4 ms)
+[OCR_OK] args=()
+[OCR_OK] final_serial='N-2018-11-T-021'
+[HIST] finalize: row=0 serial=N-2018-11-T-021 crack_cm=6.6
+[TIMER][OCR_PIPELINE] 21 tx/done: +1.9 ms (total 2755.3 ms)
+[MES_VERIFY] id=N-2018-11-T-021 exists=True cid=N-2018-11-021
+[TIMER][OCR_PIPELINE] END total 2756.3 ms
+[TX] 공통 ID: NAI120251219111017169
+[TX] Snowflake 전송 시작
+[DEBUG][SF] common_id(arg) = NAI120251219111017169
+[DEBUG][SF] _send_to_snowflake_once common_id(payload)=NAI120251219111017169
+INFO:snowflake_handler:공통 ID 사용: NAI120251219111017169
+[CAM] avg get_image=40.7 ms, to_numpy=0.0 ms over 30 frames
+[TIMER][CAM_LOOP] 27 30frames: +1222.4 ms (total 33023.2 ms)
+INFO:snowflake_handler:REPORT 테이블 삽입 성공: NAI120251219111017169
+INFO:snowflake_handler:모든 데이터 삽입 완료 - 공통 ID: NAI120251219111017169
+[DEBUG][TX] ui_serial='N-2018-11-X-021' carrier_id='N-2018-11-021' model_raw='N-2018-11-T-021' sw='ver0.2' len_cm=6.58
+

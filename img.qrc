@@ -1,0 +1,6 @@
+<RCC>
+  <qresource prefix="newPrefix">
+    <file>top_bar.svg</file>
+    <file>top_bar_yellow.svg</file>
+  </qresource>
+</RCC>

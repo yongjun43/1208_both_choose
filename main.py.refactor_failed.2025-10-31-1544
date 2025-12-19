@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+import sys
+import signal
+
+from PyQt5.QtCore import Qt, QSettings
+from PyQt5 import uic, QtCore
+from PyQt5.QtWidgets import (
+    QApplication, QMainWindow, QAction, qApp,
+    QGraphicsScene, QGraphicsView, QGraphicsProxyWidget
+)
+from main_app import MainApp
+
+def handle_sigint(signum, frame):
+    print("Ctrl+C pressed. Exit.", flush=True)
+    QApplication.quit()
+
+# SIGINT 핸들러 등록
+signal.signal(signal.SIGINT, handle_sigint)
+
+if __name__ == "__main__":
+    # Qt 앱 생성
+    app = QApplication(sys.argv)
+
+    # QSettings 기본 설정(조직/앱명, INI 사용)
+    QApplication.setOrganizationName("Nepes")
+    QApplication.setApplicationName("CarrierDetection")
+    QSettings.setDefaultFormat(QSettings.IniFormat)
+
+    # 메인 윈도우
+    window = MainApp()
+    window.show()
+
+    # 이벤트 루프 실행
+    sys.exit(app.exec_())
